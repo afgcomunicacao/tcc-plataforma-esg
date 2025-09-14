@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo TCC: Plataforma de Gestão e Reporte ESG (IFRS + GRI)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="text-center bg-dark text-white p-4 mb-4">
+        <h1>Plataforma de Gestão e Reporte ESG (IFRS + GRI)</h1>
+        <p class="lead">Protótipo para TCC MBA USP/ESALQ - 14 de setembro de 2025</p>
+    </header>
+
+    <main class="container">
+        <div class="pillar-container p-4 mb-4">
+            <h2 class="pillar-title pb-2 mb-3">Pilar 1: Governança</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="gov-supervisor" class="form-label">Órgão Supervisor ESG (Ref. GRI 2-9):</label>
+                    <select id="gov-supervisor" class="form-select"><option selected>Selecione...</option><option>Conselho de Administração</option><option>Comitê de Sustentabilidade</option><option>Diretoria Executiva</option></select>
+                </div>
+                <div class="col-md-6">
+                    <label for="gov-remuneration" class="form-label">Remuneração atrelada a ESG? (Ref. GRI 2-20):</label>
+                    <select id="gov-remuneration" class="form-select"><option selected>Selecione...</option><option>Sim, para toda a alta gestão</option><option>Sim, para algumas áreas</option><option>Não</option><option>Em estudo</option></select>
+                </div>
+                <div class="col-md-6">
+                    <label for="gov-anticorruption-training" class="form-label">Funcionários treinados em anticorrupção (Ref. GRI 205-2):</label>
+                    <div class="input-group"><input type="number" id="gov-anticorruption-training" class="form-control"><span class="input-group-text">%</span></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="gov-whistleblower-cases" class="form-label">Denúncias recebidas no canal de ética (Ref. GRI 2-26):</label>
+                    <input type="number" id="gov-whistleblower-cases" class="form-control" placeholder="Número de casos no ano">
+                </div>
+            </div>
+        </div>
+
+        <div class="pillar-container p-4 mb-4">
+            <h2 class="pillar-title pb-2 mb-3">Pilar 2: Estratégia</h2>
+            <p>Identifique os principais riscos e oportunidades de sustentabilidade, sua probabilidade e impacto.</p>
+            <div id="strategy-items-container"></div>
+            <button id="add-strategy-item-btn" class="btn btn-secondary mt-2">Adicionar Risco ou Oportunidade</button>
+        </div>
+
+        <div class="pillar-container p-4 mb-4">
+            <h2 class="pillar-title pb-2 mb-3">Pilar 3: Gestão de Riscos</h2>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="risk-integration" class="form-label">Nível de integração dos riscos ESG com o ERM Corporativo:</label>
+                    <select id="risk-integration" class="form-select"><option selected>Selecione...</option><option>Não integrado</option><option>Parcialmente integrado (processos ad-hoc)</option><option>Totalmente integrado (mesma taxonomia e processos)</option></select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Ferramentas de Gestão (clique para preencher):</label><br>
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#materialityModal">Matriz de Materialidade (GRI 3)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pillar-container p-4 mb-4">
+             <h2 class="pillar-title pb-2 mb-3">Pilar 4: Métricas e Metas</h2>
+            </div>
+
+        <button id="generate-report-btn" class="btn btn-primary btn-lg w-100 my-4">Gerar Prévia do Relatório Completo</button>
+
+        <div id="report-output" class="p-4 mb-5 d-none">
+            <h2 class="pillar-title pb-2 mb-3">Prévia do Relatório de Sustentabilidade</h2>
+            <div id="report-content"></div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="materialityModal" tabindex="-1"><div class="modal-dialog modal-xl"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Ferramenta: Matriz de Materialidade</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="row"><div class="col-md-5"><h6>Adicionar Temas Materiais</h6><div class="mb-2"><input type="text" id="materiality-topic-name" class="form-control" placeholder="Nome do Tema (ex: Gestão de Água)"></div><label class="form-label">Impacto nos Negócios (Eixo X): <span id="materiality-impact-value">3</span></label><input type="range" id="materiality-impact-rating" class="form-range" min="1" max="5" value="3"><label class="form-label">Importância para Stakeholders (Eixo Y): <span id="materiality-stakeholder-value">3</span></label><input type="range" id="materiality-stakeholder-rating" class="form-range" min="1" max="5" value="3"><button id="add-materiality-topic-btn" class="btn btn-success">Adicionar Tema</button><hr><h6>Temas Adicionados:</h6><ul id="materiality-topics-list" class="list-group"></ul></div><div class="col-md-7"><h6>Visualização da Matriz</h6><div id="materiality-matrix-chart"><div id="matrix-y-axis-label">Importância para Stakeholders</div><div id="matrix-x-axis-label">Impacto nos Negócios</div></div></div></div></div></div></div></div>
+
+    <template id="strategy-item-template">
+        <div class="border p-3 mb-3 strategy-item"><div class="row g-3"><div class="col-md-3"><label class="form-label">Tipo:</label><select class="form-select strategy-type"><option>Risco</option><option>Oportunidade</option></select></div><div class="col-md-3"><label class="form-label">Horizonte:</label><select class="form-select strategy-horizon"><option>Curto Prazo</option><option>Médio Prazo</option><option>Longo Prazo</option></select></div><div class="col-md-6"><label class="form-label">Tema ESG:</label><select class="form-select strategy-topic"><option>Mudanças Climáticas (Transição)</option><option>Mudanças Climáticas (Físico)</option><option>Recursos Hídricos</option><option>Biodiversidade</option><option>Direitos Humanos</option><option>Diversidade e Inclusão</option></select></div><div class="col-12"><label class="form-label">Descrição:</label><textarea class="form-control strategy-description" rows="2"></textarea></div><div class="col-md-4"><label class="form-label">Probabilidade (1-5):</label><input type="range" class="form-range strategy-probability" min="1" max="5" value="3"></div><div class="col-md-4"><label class="form-label">Impacto (1-5):</label><input type="range" class="form-range strategy-impact" min="1" max="5" value="3"></div><div class="col-md-4"><label class="form-label">Criticidade:</label><input type="text" class="form-control strategy-criticality" readonly></div></div><button class="btn btn-danger btn-sm mt-2 remove-strategy-item-btn">Remover</button></div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
